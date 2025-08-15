@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADASO - Ayarlar</title>
+    <link rel="stylesheet" href="../css/anasayfa.css">
+    <style>
+        .settings-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .settings-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .settings-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+        }
+        .setting-icon {
+            font-size: 2rem;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #A52A2A 0%, #A52A2A 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            box-shadow: 0 4px 12px rgba(165, 42, 42, 0.3);
+        }
+        .setting-info {
+            flex: 1;
+        }
+        .setting-info h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #333;
+            margin: 0 0 5px 0;
+        }
+        .setting-info p {
+            color: #666;
+            font-size: 0.9rem;
+            margin: 0;
+        }
+        .setting-arrow {
+            font-size: 1.5rem;
+            color: #A52A2A;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="hamburger" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+    
+    <div id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h3>ADASO</h3>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="anasayfa.html">📊 Ana Sayfa</a></li>
+            <li><a href="firmalar.html">🏢 Firmalar</a></li>
+            <li><a href="ziyaretler.html">🚗 Ziyaretler</a></li>
+            <li><a href="gelir-gider.html">💰 Gelir-Gider</a></li>
+            <li><a href="raporlar.html">📈 Raporlar</a></li>
+        </ul>
+    </div>
+    
+    <header class="header">
+        <div class="header-left">
+            <div class="logo-section" onclick="window.location.href='anasayfa.html'" style="cursor: pointer;">
+                <h1 class="company-name">ADASO</h1>
+                <span class="company-subtitle">Yönetim Sistemi</span>
+            </div>
+        </div>
+        <div class="search-container" style="visibility: hidden;">
+            <input type="text" class="search-input" placeholder="">
+            <button class="search-btn">🔍</button>
+        </div>
+        <div class="user-section">
+            <div class="user-profile" onclick="toggleUserMenu()">
+                <div class="user-avatar"></div>
+                <span id="userName">Kullanıcı</span>
+                <span class="dropdown-arrow">▼</span>
+            </div>
+            <div id="userDropdown" class="user-dropdown">
+                <a href="ayarlar.html">⚙️ Ayarlar</a>
+                <hr>
+                <a href="index.html" onclick="cikisYap()">🚪 Çıkış</a>
+            </div>
+        </div>
+    </header>
+    
+    <div class="content">
+        <div class="page-header">
+            <h2>⚙️ Ayarlar</h2>
+            <p class="page-subtitle">Hesap ayarlarınızı yönetin</p>
+        </div>
+        
+        <div class="settings-container">
+            <div class="settings-card" onclick="window.location.href='profil.html'">
+                <div class="setting-icon">👤</div>
+                <div class="setting-info">
+                    <h3>Profili Düzenle</h3>
+                    <p>Kişisel bilgilerinizi güncelleyin</p>
+                </div>
+                <div class="setting-arrow">→</div>
+            </div>
+            
+            <div class="settings-card" onclick="window.location.href='sifre-degistir.html'">
+                <div class="setting-icon">🔑</div>
+                <div class="setting-info">
+                    <h3>Şifre Değiştir</h3>
+                    <p>Güvenliğiniz için şifrenizi güncelleyin</p>
+                </div>
+                <div class="setting-arrow">→</div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="../js/ayarlar.js"></script>
+</body>
+</html>
